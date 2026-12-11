@@ -61,6 +61,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .avatar .flecha svg{width:11px;height:11px;stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 
+.aviso{font-size:12px;line-height:1.4;color:var(--muted);background:var(--chip);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+
 /* Pestañas */
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 2px;margin-bottom:14px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -149,6 +151,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     </div>
   </header>
 
+  <div class="pad"><p class="aviso" id="aviso"></p></div>
+
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" aria-controls="p-general" id="t-general">Información general</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="p-trans" id="t-trans">Transacciones</button>
@@ -166,7 +170,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
           <div class="chart-wrap">
             <span class="grid" style="top:0"></span><span class="grid" style="top:75px"></span>
             <span class="y" id="yMax" style="top:0">US$4</span><span class="y" id="yMid" style="top:75px">US$2</span><span class="y" style="top:150px">US$0</span>
-            <div class="chart" id="chart" role="group" aria-label="Gráfico de ingresos de junio a noviembre"></div>
+            <div class="chart" id="chart" role="group" aria-label="Gráfico de ingresos de julio a diciembre"></div>
           </div>
           <div class="months" id="months"></div>
           <p class="hint">Toca una barra para ver el monto del mes</p>
@@ -222,6 +226,19 @@ var PERFILES = {
     nombre: "Frutinovelas TV",
     foto: "images/avatar.jpg",
     ingresos: [
+      { fecha: "2026-12-09", monto: 81.30 },
+      { fecha: "2026-12-08", monto: 32.90 },
+      { fecha: "2026-12-07", monto: 34.90 },
+      { fecha: "2026-12-06", monto: 217.80 },
+      { fecha: "2026-12-05", monto: 79.20 },
+      { fecha: "2026-12-04", monto: 156.45 },
+      { fecha: "2026-12-03", monto: 382.20 },
+      { fecha: "2026-12-02", monto: 89.50 },
+      { fecha: "2026-12-01", monto: 45.70 },
+      { fecha: "2026-11-30", monto: 235.40 },
+      { fecha: "2026-11-29", monto: 178.41 },
+      { fecha: "2026-11-28", monto: 12.50 },
+      { fecha: "2026-11-27", monto: 46.30 },
       { fecha: "2026-11-24", monto: 12.10 },
       { fecha: "2026-11-23", monto: 167.30 },
       { fecha: "2026-11-22", monto: 97.40 },
@@ -276,7 +293,7 @@ function fechaBonita(f) {
 }
 
 // Suma por mes (de junio a noviembre de 2026) para el gráfico
-var DATOS = [6, 7, 8, 9, 10, 11].map(function (m) {
+var DATOS = [7, 8, 9, 10, 11, 12].map(function (m) {
   var suma = INGRESOS.reduce(function (s, d) {
     var x = d.fecha.split("-");
     return (x[0] === "2026" && parseInt(x[1], 10) === m) ? s + d.monto : s;
@@ -302,6 +319,7 @@ $("cta3").href = CONFIG.enlaceCobro;
 var total = INGRESOS.reduce(function (s, d) { return s + d.monto; }, 0);
 var alcanzado = total >= CONFIG.minimo;
 $("monto").textContent = dinero(total) + " USD";
+$("aviso").textContent = "Reporte de ingresos de " + actual.nombre + " elaborado por Adrián Cazapia con datos propios. No es un estado de cuenta oficial de la plataforma.";
 $("totalTxt").textContent = dinero(total) + " USD";
 
 // Gráfico de barras
@@ -347,7 +365,7 @@ function fila(d) {
   return '<div class="row"><div class="ic" aria-hidden="true">💵</div>' +
     '<div class="t">' + actual.nombre + '<small>Ingresos por contenido</small><small>' + fechaBonita(d.fecha) + '</small></div>' +
     '<div class="m">' + dinero(d.monto) + ' USD<small>Monto bruto: ' + dinero(d.monto) + '<br>' +
-    (alcanzado ? 'Listo para pago' : 'Listo, por debajo del límite') + '</small></div></div>';
+    'Registrado' + '</small></div></div>';
 }
 var conIngresos = INGRESOS.filter(function (d) { return d.monto > 0; })
   .sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
