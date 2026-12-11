@@ -61,7 +61,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .avatar .flecha svg{width:11px;height:11px;stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 
-.aviso{font-size:12px;line-height:1.4;color:var(--muted);background:var(--chip);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.top h1{display:flex;flex-direction:column;align-items:center;gap:4px}
+.etiqueta{font:600 10px/1 var(--ff-b,inherit);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--chip);border-radius:99px;padding:3px 8px}
 
 /* Pestañas */
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 2px;margin-bottom:14px;scrollbar-width:none}
@@ -138,7 +139,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <main class="app">
   <header class="top">
     <button class="icon-btn" id="volver" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <h1>Pagos</h1>
+    <h1>Pagos<span class="etiqueta">Prototipo</span></h1>
     <div class="top-r">
       <button class="icon-btn" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <div class="perfiles-wrap">
@@ -150,8 +151,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
       </div>
     </div>
   </header>
-
-  <div class="pad"><p class="aviso" id="aviso"></p></div>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" aria-controls="p-general" id="t-general">Información general</button>
@@ -319,7 +318,6 @@ $("cta3").href = CONFIG.enlaceCobro;
 var total = INGRESOS.reduce(function (s, d) { return s + d.monto; }, 0);
 var alcanzado = total >= CONFIG.minimo;
 $("monto").textContent = dinero(total) + " USD";
-$("aviso").textContent = "Reporte de ingresos de " + actual.nombre + " elaborado por Adrián Cazapia con datos propios. No es un estado de cuenta oficial de la plataforma.";
 $("totalTxt").textContent = dinero(total) + " USD";
 
 // Gráfico de barras
